@@ -1,24 +1,109 @@
-import logo from './logo.svg';
-import './App.css';
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+
+import {
+  ToastContainer,
+} from "react-toastify";
+
+import "react-toastify/dist/ReactToastify.css";
+
+import Home from "./pages/Home";
+
+import IDE from "./pages/IDE";
+
+import Login from "./pages/Login";
+
+import Register from "./pages/Register";
+
+import Dashboard from "./pages/Dashboard";
+
+import Profile from "./pages/Profile";
 
 function App() {
+
+  const token =
+    localStorage.getItem(
+      "token"
+    );
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+
+    <BrowserRouter>
+
+      <ToastContainer />
+
+      <Routes>
+
+        {/* HOME */}
+
+        <Route
+          path="/"
+          element={<Home />}
+        />
+
+        {/* LOGIN */}
+
+        <Route
+          path="/login"
+          element={
+            token
+              ? <Navigate to="/dashboard" />
+              : <Login />
+          }
+        />
+
+        {/* REGISTER */}
+
+        <Route
+          path="/register"
+          element={
+            token
+              ? <Navigate to="/dashboard" />
+              : <Register />
+          }
+        />
+
+        {/* DASHBOARD */}
+
+        <Route
+          path="/dashboard"
+          element={
+            token
+              ? <Dashboard />
+              : <Navigate to="/login" />
+          }
+        />
+
+        {/* PROFILE */}
+
+        <Route
+          path="/profile"
+          element={
+            token
+              ? <Profile />
+              : <Navigate to="/login" />
+          }
+        />
+
+        {/* IDE */}
+
+        <Route
+          path="/ide"
+          element={
+            token
+              ? <IDE />
+              : <Navigate to="/login" />
+          }
+        />
+
+      </Routes>
+
+    </BrowserRouter>
+
   );
 }
 
